@@ -11,9 +11,6 @@ TASK_ID = 1
 def task_params(task:TaskCreate):
     return Task(task_id=TASK_ID, status = "running" ,**task.model_dump()) #serialization as bridge
 
-def update_params(task:TaskCreate):
-    return Task(task_id=TASK_ID, status = "running" ,**task.model_dump())
-
 def task_to_dict(data:Task):
     return {
               "task_id": data.task_id,
@@ -53,10 +50,10 @@ def delete_task(task_id:int):
     raise HTTPException(status_code=404, detail = "Task not found")
 
 @app.patch("/tasks/{task_id}")
-def update_task(task_id:int, updated_task:TaskUpdate):
+def update_task(task_id:int, updated_params:TaskUpdate):
     for key, task in TASKS.items():
         if task.task_id == task_id:
-            update_dict = updated_task.model_dump(exclude_none=True)
+            update_dict = updated_params.model_dump(exclude_none=True)
             task_dict = task_to_dict(task)
             for attribute, value in update_dict.items():
                 task_dict[attribute] = value

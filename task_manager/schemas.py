@@ -32,7 +32,7 @@ class TaskCreate(BaseModel):
 # print(task2)
 #
 # task3 = TaskCreate(title="mytask", priority="other", description = 111) # raises the title's first letter upper case error, and
-#                                                      #  priority with invalid value error
+#                                                       #priority with invalid value error
 #                                                       # and description with non-string
 
 ################################## Task Update #######################################
@@ -63,7 +63,7 @@ class TaskUpdate(BaseModel):
 
 class TaskResponse(BaseModel):
     task_id:int
-    title: Optional[str] = Field(default= None, min_length=3, max_length=50)
+    title: str = Field(min_length=3, max_length=50)
     priority: Literal["low", "medium", "high"]
     description: str
     status:Literal["Pending", "running", "done"]
